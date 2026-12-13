@@ -46,6 +46,10 @@ namespace IsaacModInstaller {
             Patch("Antibirth Music+++", path => AntibirthMusicPatcher.Patch(FindAntibirthMusicPath(path)
                 ?? throw new InvalidOperationException("Antibirth Music+++ was not found in the game's mods directory.")));
 
+        private void GoodTrip_Click(object? sender, RoutedEventArgs e) =>
+            Patch("GoodTrip", path => GoodTripPatcher.Patch(FindGoodTripPath(path)
+                ?? throw new InvalidOperationException("GoodTrip was not found in the game's mods directory.")));
+
         private void GamePath_TextChanged(object? sender, TextChangedEventArgs e) {
             txtMessage.IsVisible = false;
             UpdateDiagnostics();
@@ -77,11 +81,15 @@ namespace IsaacModInstaller {
                 Combine(EIDPatcher.GetPatchStatus(path), GamePatcher.GetMapInputPatchStatus(gamePath!))));
             string? musicPath = gamePath == null ? null : FindAntibirthMusicPath(gamePath);
             ShowStatus(statusAntibirthMusic, btnAntibirthMusic, GetStatus(musicPath, AntibirthMusicPatcher.GetPatchStatus));
+            string? goodTripPath = gamePath == null ? null : FindGoodTripPath(gamePath);
+            ShowStatus(statusGoodTrip, btnGoodTrip, GetStatus(goodTripPath, GoodTripPatcher.GetPatchStatus));
 
             if (gamePath != null && eidPath == null)
                 SetText(statusEid, "Not installed");
             if (gamePath != null && musicPath == null)
                 SetText(statusAntibirthMusic, "Not installed");
+            if (gamePath != null && goodTripPath == null)
+                SetText(statusGoodTrip, "Not installed");
         }
 
         private static PatchStatus? GetStatus(string? path, Func<string, PatchStatus> getStatus) {
@@ -130,6 +138,10 @@ namespace IsaacModInstaller {
         private static string? FindAntibirthMusicPath(string gamePath) =>
             FindModPath(gamePath, path => Path.GetFileName(path).Contains("antibirth", StringComparison.OrdinalIgnoreCase)
                 && AntibirthMusicPatcher.IsAntibirthMusic(path));
+
+        private static string? FindGoodTripPath(string gamePath) =>
+            FindModPath(gamePath, path => Path.GetFileName(path).Contains("goodtrip", StringComparison.OrdinalIgnoreCase)
+                && GoodTripPatcher.IsGoodTrip(path));
 
         private static string? FindModPath(string gamePath, Func<string, bool> match) {
             string? gameDirectory = Path.GetDirectoryName(gamePath);
