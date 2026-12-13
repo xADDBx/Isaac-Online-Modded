@@ -137,7 +137,7 @@
         <StackPanel>
             <TextBlock Classes="section" Text="Mod fixes"/>
             <Border Classes="card">
-                <Grid ColumnDefinitions="*,130,Auto" RowDefinitions="Auto,Auto">
+                <Grid ColumnDefinitions="*,130,Auto" RowDefinitions="Auto,Auto,Auto">
                     <StackPanel>
                         <TextBlock Text="External Item Descriptions"/>
                         <TextBlock Classes="hint" Text="Prevents a crash after The Beast and makes the map button work online."/>
@@ -151,6 +151,12 @@
                     </StackPanel>
                     <Border Name="statusAntibirthMusic" Classes="pill" Grid.Row="1" Grid.Column="1"><TextBlock/></Border>
                     <Button Name="btnAntibirthMusic" Grid.Row="1" Grid.Column="2" Click="AntibirthMusic_Click"/>
+                    <StackPanel Grid.Row="2">
+                        <TextBlock Text="GoodTrip"/>
+                        <TextBlock Classes="hint" Text="Prevents a crash when a player leaves online co-op while the map is open."/>
+                    </StackPanel>
+                    <Border Name="statusGoodTrip" Classes="pill" Grid.Row="2" Grid.Column="1"><TextBlock/></Border>
+                    <Button Name="btnGoodTrip" Grid.Row="2" Grid.Column="2" Click="GoodTrip_Click"/>
                 </Grid>
             </Border>
         </StackPanel>
